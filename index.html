@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b16">
+<meta name="description" content="ONECLICK AI STUDIO — AI creator and digital business platform">
+<link rel="manifest" href="manifest.json">
+<title>ONECLICK AI STUDIO</title>
+<style>
+:root{--bg:#090b16;--panel:#111629;--panel2:#171e35;--line:#27304a;--ink:#f4f5ff;--muted:#9ca7c3;--purple:#8b5cf6;--pink:#ec4899;--cyan:#5eead4;--gold:#fbbf24;--green:#34d399}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#34205d 0,transparent 34%),var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.side{border-right:1px solid var(--line);background:#0c1020;padding:22px 15px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{font-weight:900;letter-spacing:.7px;font-size:19px;line-height:1.15}.logo span{color:#b69aff}.sublogo{font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:5px}
+.profile{display:flex;align-items:center;gap:10px;padding:15px 10px;margin:22px 0;background:linear-gradient(120deg,#251b48,#151b31);border:1px solid #40316a;border-radius:14px}.avatar{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--pink));display:grid;place-items:center;font-weight:900}.profile small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.navlabel{font-size:10px;color:#697592;letter-spacing:1.6px;padding:12px 10px 7px}.nav button{width:100%;display:flex;align-items:center;gap:11px;border:0;background:transparent;color:#b8c1d8;padding:11px 12px;border-radius:10px;text-align:left;margin:2px 0;font-size:13px}.nav button.active,.nav button:hover{background:#22213d;color:white}.nav .ico{width:20px;text-align:center;font-size:16px}
+.sidebottom{margin-top:24px;border-top:1px solid var(--line);padding-top:15px}.main{min-width:0}.topbar{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#090b16dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}.crumb{color:var(--muted);font-size:13px}.topactions{display:flex;align-items:center;gap:9px}.pill{border:1px solid #40376c;background:#1d1934;color:#d8caff;padding:8px 11px;border-radius:30px;font-size:11px}.btn{border:0;border-radius:11px;padding:11px 15px;color:white;background:linear-gradient(110deg,var(--purple),#6d4be8);font-weight:750;font-size:12px;box-shadow:0 7px 20px #8058ef33}.btn.secondary{background:#202943;border:1px solid #35415f;box-shadow:none}.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:#d6dcef}.btn:disabled{opacity:.5;cursor:not-allowed}
+.content{max-width:1200px;margin:auto;padding:28px}.page{display:none}.page.active{display:block}.hero{border:1px solid #45366c;border-radius:22px;padding:27px;background:linear-gradient(110deg,#20183d 0%,#171b35 53%,#102a36 100%);position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;right:7%;top:-40px;font-size:190px;color:#ffffff0a}.eyebrow{color:#c4b5fd;font-size:10px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(26px,4vw,42px);line-height:1.12;margin:12px 0 9px;max-width:650px}.hero p{color:#c2c8dc;max-width:570px;font-size:13px;line-height:1.7}.hero .btn{margin-top:10px}.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:25px 0 13px}.sectionhead h2{font-size:17px;margin:0}.sectionhead p{margin:4px 0 0;color:var(--muted);font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:17px}.stat,.card{background:linear-gradient(145deg,#141a2e,#101526);border:1px solid var(--line);border-radius:16px;padding:16px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:23px;margin-top:8px}.stat em{font-style:normal;color:var(--green);font-size:10px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.tile{border:1px solid var(--line);background:linear-gradient(145deg,#171d34,#111627);padding:16px;border-radius:15px;text-align:left;color:var(--ink);min-height:125px;transition:.2s}.tile:hover{transform:translateY(-2px);border-color:#7660c8}.tile .bigico{font-size:25px}.tile b{display:block;margin:10px 0 4px;font-size:13px}.tile span:last-child{font-size:11px;color:var(--muted);line-height:1.5}
+.two{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin:12px 0}.field label{display:block;font-size:11px;color:#cbd3e7;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;background:#0b1020;color:white;border:1px solid #303a57;border-radius:10px;padding:12px;outline:none}.field textarea{min-height:90px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#8b5cf6}.hint{font-size:10px;color:var(--muted);line-height:1.5}.notice{border:1px solid #67532c;background:#2a2115;color:#f7d89a;padding:12px;border-radius:11px;font-size:11px;line-height:1.6;margin:12px 0}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.product{background:#141a2e;border:1px solid var(--line);border-radius:15px;overflow:hidden}.productart{height:105px;display:grid;place-items:center;font-size:42px;background:linear-gradient(135deg,#30205a,#1b3c50)}.productbody{padding:13px}.productbody b{font-size:13px}.productbody p{font-size:11px;color:var(--muted);min-height:32px}.price{font-weight:850;color:#b8a2ff}.tag{font-size:9px;color:#8fe9d8;border:1px solid #285e59;padding:4px 7px;border-radius:20px;display:inline-block}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.empty{border:1px dashed #3a4564;padding:22px;border-radius:13px;color:var(--muted);font-size:12px;text-align:center}
+.modalback{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:16px}.modalback.show{display:flex}.modal{width:min(520px,100%);background:#131a2e;border:1px solid #3b4563;border-radius:18px;padding:20px;max-height:90vh;overflow:auto}.modal h3{margin:0 0 5px}.close{background:transparent;border:0;color:white;font-size:22px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#e7fff6;color:#073d31;padding:12px 17px;border-radius:12px;font-size:12px;font-weight:750;display:none;z-index:30;box-shadow:0 10px 30px #0005}
+.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-weight:600}
+.mobilehead{display:none}.muted{color:var(--muted)}
+@media(max-width:900px){.app{grid-template-columns:205px 1fr}.tiles{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}.cards3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.app{display:block}.side{display:none}.topbar{height:56px;padding:0 14px}.content{padding:17px 13px 90px}.hero{padding:20px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:20px}.two{grid-template-columns:1fr}.cards3{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.mobilehead{display:block}.bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;background:#0d1222f5;border-top:1px solid var(--line);justify-content:space-around;padding:8px 2px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}.bottomnav button{border:0;background:none;color:#aeb9d2;font-size:9px;display:grid;gap:3px;justify-items:center}.bottomnav span{font-size:18px}.bottomnav button.active{color:#c4b5fd}.topactions .pill{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="logo">ONECLICK <span>AI</span><br>STUDIO</div><div class="sublogo">CREATE · SELL · GROW</div>
+ <div class="profile"><div class="avatar">O</div><div><b style="font-size:12px">Creator Account</b><small>Free trial · Demo mode</small></div></div>
+ <div class="navlabel">WORKSPACE</div>
+ <nav class="nav">
+  <button class="active" data-page="home"><span class="ico">⌂</span>Dashboard</button>
+  <button data-page="video"><span class="ico">▶</span>AI Video Studio</button>
+  <button data-page="image"><span class="ico">▧</span>AI Image Studio</button>
+  <button data-page="audio"><span class="ico">♫</span>AI Audio Studio</button>
+  <button data-page="business"><span class="ico">✧</span>AI Business</button>
+  <div class="navlabel">EARN & MANAGE</div>
+  <button data-page="market"><span class="ico">◇</span>Creator Marketplace</button>
+  <button data-page="wallet"><span class="ico">◈</span>Credits & Payments</button>
+  <button data-page="projects"><span class="ico">▤</span>My Projects</button>
+  <button data-page="setup"><span class="ico">⚙</span>My Setup / Connect Accounts</button>
+  <button onclick="openOwnerLogin()"><span class="ico">🔐</span>Owner Login</button>
+ </nav>
+ <div class="sidebottom"><button class="btn secondary" style="width:100%" onclick="showToast('Settings are part of the next build.')">⚙ Settings</button><p class="hint">Prototype v0.4 · Owner-ready demo</p></div>
+</aside>
+<div class="main">
+ <header class="topbar"><div class="mobilehead logo">ONECLICK <span>AI</span> STUDIO</div><div class="crumb" id="crumb">Workspace / Dashboard</div><div class="topactions"><span class="pill">✦ 20 Demo credits</span><button class="btn" onclick="go('wallet')">Upgrade plan</button></div></header>
+ <main class="content">
+  <section class="page active" id="page-home">
+   <div class="hero"><div class="eyebrow">YOUR ALL-IN-ONE CREATIVE ENGINE</div><h1>आपका आइडिया।<br>AI का पूरा स्टूडियो।</h1><p>वीडियो, इमेज, आवाज़, डिजिटल प्रोडक्ट और ऑनलाइन बिजनेस — एक ही जगह से बनाइए। अपना आइडिया लिखें और अपनी क्रिएटिव यात्रा शुरू करें।</p><button class="btn" onclick="go('video')">✦ Create with AI</button> <button class="btn ghost" onclick="go('market')">Explore marketplace</button></div>
+   <div class="stats">
+    <div class="stat"><small>Available demo credits</small><strong id="creditStat">20</strong><em>✦ Starter trial</em></div>
+    <div class="stat"><small>My projects</small><strong id="projectStat">0</strong><em>Saved on this device</em></div>
+    <div class="stat"><small>Marketplace listings</small><strong id="listingStat">0</strong><em>Your products</em></div>
+    <div class="stat"><small>Creator earnings</small><strong>₹0</strong><em>Demo wallet</em></div>
+   </div>
+   <div class="sectionhead"><div><h2>Explore AI tools</h2><p>Choose a studio to get started</p></div></div>
+   <div class="tiles">
+    <button class="tile" onclick="go('video')"><span class="bigico">🎬</span><b>AI Video Studio</b><span>Reels, Shorts, explainers and story concepts</span></button>
+    <button class="tile" onclick="go('image')"><span class="bigico">🎨</span><b>AI Image Studio</b><span>Thumbnails, posters and creative briefs</span></button>
+    <button class="tile" onclick="go('audio')"><span class="bigico">🎙️</span><b>AI Audio Studio</b><span>Voiceover and audio production briefs</span></button>
+    <button class="tile" onclick="go('business')"><span class="bigico">🚀</span><b>AI Business</b><span>Website, ads and business starter plans</span></button>
+   </div>
+   <div class="sectionhead"><div><h2>Start earning with your creativity</h2><p>Publish a digital product in the marketplace</p></div><button class="btn secondary" onclick="go('market')">Open marketplace</button></div>
+  </section>
+
+  <section class="page" id="page-video">
+   <div class="sectionhead"><div><h2>🎬 AI Video Studio</h2><p>Describe your video. Build a production brief in seconds.</p></div><span class="tag">VIDEO WORKFLOW</span></div>
+   <div class="two"><div class="card">
+    <div class="field"><label>What video should AI create?</label><textarea id="videoPrompt" placeholder="Example: Create a 30-second Hindi motivational reel about never giving up. Cinematic visuals, energetic pacing..."></textarea></div>
+    <div class="formgrid"><div class="field"><label>Platform</label><select id="videoPlatform"><option>YouTube</option><option>Instagram Reels</option><option>Facebook</option><option>YouTube Shorts</option><option>All platforms</option></select></div><div class="field"><label>Video format</label><select id="videoFormat"><option>Vertical 9:16</option><option>Landscape 16:9</option><option>Square 1:1</option></select></div><div class="field"><label>Duration</label><select id="videoDuration"><option>30 seconds</option><option>60 seconds</option><option>3 minutes</option><option>5 minutes</option></select></div><div class="field"><label>Language</label><select id="videoLanguage"><option>Hindi</option><option>English</option><option>Hinglish</option><option>Marathi</option><option>Spanish</option></select></div></div>
+    <div class="field"><label>Style</label><select id="videoStyle"><option>Cinematic</option><option>Realistic</option><option>Animation</option><option>Documentary</option><option>Faceless explainer</option></select></div>
+    <button class="btn" onclick="createProject('video')">✦ Generate production brief · 5 credits</button>
+    <p class="hint">Prototype note: this creates a saved production brief, not a rendered video. Connect a video-generation API to render actual footage.</p>
+   </div><div class="card"><h3 style="margin-top:0">Your AI production pipeline</h3><p class="hint">A future connected workflow can automate:</p><div class="listline">① Script and scene plan</div><div class="listline">② Visual generation</div><div class="listline">③ Voiceover and music</div><div class="listline">④ Captions and editing</div><div class="listline">⑤ Platform-specific exports</div><div class="listline">⑥ Review and publish with permission</div><div class="notice">Publishing requires connected social accounts and platform permissions. Always review rights to music, images, voices and likenesses.</div></div></div>
+  </section>
+
+  <section class="page" id="page-image">
+   <div class="sectionhead"><div><h2>🎨 AI Image Studio</h2><p>Create a visual brief for posters, thumbnails and brand assets.</p></div></div>
+   <div class="card"><div class="field"><label>Describe the image</label><textarea id="imagePrompt" placeholder="Example: A dramatic cinematic thumbnail for a science adventure story..."></textarea></div><div class="formgrid"><div class="field"><label>Asset type</label><select id="imageType"><option>YouTube thumbnail</option><option>Instagram post</option><option>Poster</option><option>Logo concept</option><option>Product creative</option></select></div><div class="field"><label>Visual style</label><select id="imageStyle"><option>Premium cinematic</option><option>Minimal modern</option><option>3D illustration</option><option>Photorealistic</option><option>Bold typography</option></select></div></div><button class="btn" onclick="createProject('image')">✦ Create image brief · 2 credits</button><p class="hint">Actual image generation becomes available after connecting an image-generation provider.</p></div>
+  </section>
+
+  <section class="page" id="page-audio">
+   <div class="sectionhead"><div><h2>🎙️ AI Audio Studio</h2><p>Plan voiceovers, dubbing and original audio.</p></div></div>
+   <div class="card"><div class="field"><label>Text or audio brief</label><textarea id="audioPrompt" placeholder="Paste your script or describe the sound you need..."></textarea></div><div class="formgrid"><div class="field"><label>Audio type</label><select id="audioType"><option>Hindi voiceover</option><option>Multilingual dubbing</option><option>Podcast intro</option><option>Original background music brief</option><option>Sound effects</option></select></div><div class="field"><label>Voice / mood</label><select id="audioMood"><option>Warm and clear</option><option>Energetic</option><option>Calm storyteller</option><option>Professional narrator</option></select></div></div><button class="btn" onclick="createProject('audio')">✦ Create audio brief · 2 credits</button><p class="hint">Voice and music rendering requires a connected licensed audio provider.</p></div>
+  </section>
+
+  <section class="page" id="page-business">
+   <div class="sectionhead"><div><h2>🚀 AI Business Builder</h2><p>Turn a business idea into a launch checklist.</p></div></div>
+   <div class="card"><div class="field"><label>Describe your business</label><textarea id="businessPrompt" placeholder="Example: I want to start a home bakery in Pune with a small budget..."></textarea></div><div class="formgrid"><div class="field"><label>What do you need?</label><select id="businessType"><option>Business launch plan</option><option>Website content and sitemap</option><option>Ad campaign brief</option><option>Brand identity brief</option><option>Customer support chatbot plan</option></select></div><div class="field"><label>Target market</label><select id="businessMarket"><option>India</option><option>Global</option><option>Local city</option></select></div></div><button class="btn" onclick="createProject('business')">✦ Build my business brief · 2 credits</button></div>
+  </section>
+
+  <section class="page" id="page-market">
+   <div class="sectionhead"><div><h2>◇ Creator Marketplace</h2><p>List your own digital products. This prototype stores listings on this device.</p></div><button class="btn" onclick="openListing()">＋ Sell a product</button></div>
+   <div class="notice">Demo marketplace: listings are local to this browser. Real purchases, seller verification, file delivery, refunds and creator payouts require a secure backend and payment-gateway integration.</div>
+   <div class="cards3" id="marketGrid"></div>
+  </section>
+
+  <section class="page" id="page-wallet">
+   <div class="sectionhead"><div><h2>◈ Credits & Payments</h2><p>Trial credits, subscriptions and payment methods.</p></div></div>
+   <div class="stats"><div class="stat"><small>Trial balance</small><strong id="walletCredits">20</strong><em>Demo credits</em></div><div class="stat"><small>Current plan</small><strong style="font-size:18px">Free</strong><em>Prototype account</em></div><div class="stat"><small>Creator sales</small><strong>₹0</strong><em>Not connected</em></div><div class="stat"><small>Next billing</small><strong style="font-size:18px">—</strong><em>No subscription</em></div></div>
+   <div class="sectionhead"><div><h2>Choose a plan</h2><p>Illustrative prices; checkout is not active in this prototype.</p></div></div>
+   <div class="cards3">
+    <div class="card"><span class="tag">STARTER</span><h2>₹199<span class="muted" style="font-size:11px">/month</span></h2><p class="hint">For new creators</p><ul class="hint"><li>Basic AI workflows</li><li>Monthly credit allowance</li><li>Personal projects</li></ul><button class="btn secondary" onclick="paymentInfo()">Choose Starter</button></div>
+    <div class="card" style="border-color:#8061d9"><span class="tag">POPULAR</span><h2>₹499<span class="muted" style="font-size:11px">/month</span></h2><p class="hint">For active creators</p><ul class="hint"><li>More generation credits</li><li>Creator marketplace</li><li>Priority workflow queue</li></ul><button class="btn" onclick="paymentInfo()">Choose Creator</button></div>
+    <div class="card"><span class="tag">PRO</span><h2>₹999<span class="muted" style="font-size:11px">/month</span></h2><p class="hint">For growing businesses</p><ul class="hint"><li>Higher credit limits</li><li>Business tools</li><li>Advanced exports</li></ul><button class="btn secondary" onclick="paymentInfo()">Choose Pro</button></div>
+   </div>
+   <div class="sectionhead"><div><h2>Payment methods planned</h2><p>Enabled after merchant onboarding and gateway approval.</p></div></div>
+   <div class="tiles"><div class="tile"><span class="bigico">📲</span><b>UPI</b><span>UPI apps and QR checkout</span></div><div class="tile"><span class="bigico">💳</span><b>Cards</b><span>Supported debit and credit cards</span></div><div class="tile"><span class="bigico">🏦</span><b>Net banking</b><span>Participating banks</span></div><div class="tile"><span class="bigico">🌍</span><b>Global</b><span>Eligible international cards and currencies</span></div></div>
+  </section>
+
+  <section class="page" id="page-projects">
+   <div class="sectionhead"><div><h2>▤ My Projects</h2><p>Your locally saved AI production briefs.</p></div></div><div class="card" id="projectList"><div class="empty">No projects yet. Open an AI studio to create your first brief.</div></div>
+  </section>
+ 
+  <section class="page" id="page-setup">
+   <div class="hero">
+    <div class="eyebrow">OWNER CONTROL CENTER</div>
+    <h1>My Setup — अपना ऐप खुद सेट करें</h1>
+    <p>जब चाहें इस पेज पर लौटकर अपने पेमेंट, AI सेवाओं, सोशल अकाउंट और Creator Marketplace की कनेक्शन जानकारी व्यवस्थित कर सकेंगे।</p>
+   </div>
+   <div class="notice">सुरक्षा: यह अभी डेमो सेटअप पैनल है। इसमें असली बैंक पासवर्ड, UPI PIN, कार्ड नंबर, पेमेंट Secret Key या AI API Key न डालें। असली कनेक्शन चालू होने पर ये जानकारी सुरक्षित सर्वर पर जोड़ी जाएगी, इस ब्राउज़र में नहीं।</div>
+   <div class="sectionhead"><div><h2>आप क्या जोड़ना चाहते हैं?</h2><p>नीचे हर सेक्शन की तैयारी और कनेक्शन स्थिति देखें</p></div></div>
+   <div class="cards3">
+    <article class="card">
+     <div class="row"><b>🏦 बैंक और पेमेंट गेटवे</b><span class="tag">कनेक्शन बाकी</span></div>
+     <p class="hint">PNB बैंक सेटलमेंट, Razorpay / Cashfree / अन्य स्वीकृत गेटवे।</p>
+     <div class="field"><label>पेमेंट गेटवे चुनें</label><select id="setupGateway"><option value="">अभी तय नहीं</option><option>Razorpay</option><option>Cashfree Payments</option><option>PNB Internet Payment Gateway</option><option>अन्य स्वीकृत गेटवे</option></select></div>
+     <div class="field"><label>सेटलमेंट बैंक</label><input id="setupBank" value="Punjab National Bank" /></div>
+     <div class="field"><label>कनेक्शन स्थिति</label><input value="अभी कनेक्ट नहीं — मंजूरी और सर्वर सेटअप बाकी" disabled /></div>
+    </article>
+    <article class="card">
+     <div class="row"><b>🤖 AI सेवाएँ</b><span class="tag">कनेक्शन बाकी</span></div>
+     <p class="hint">वीडियो, इमेज, आवाज़, टेक्स्ट और AI ऑटोमेशन प्रदाता जोड़ने की जगह।</p>
+     <div class="field"><label>AI Provider</label><select id="setupAI"><option value="">अभी तय नहीं</option><option>OpenAI</option><option>Google AI</option><option>अन्य Provider</option></select></div>
+     <div class="field"><label>वीडियो सेवा</label><input id="setupVideo" placeholder="बाद में सेवा चुनें" /></div>
+     <div class="field"><label>कनेक्शन स्थिति</label><input value="अभी कनेक्ट नहीं — API और सुरक्षित सर्वर बाकी" disabled /></div>
+    </article>
+    <article class="card">
+     <div class="row"><b>📱 सोशल मीडिया अकाउंट</b><span class="tag">कनेक्शन बाकी</span></div>
+     <p class="hint">YouTube, Instagram और Facebook पर अधिकृत पोस्टिंग के लिए OAuth कनेक्शन।</p>
+     <div class="field"><label>YouTube चैनल</label><input id="setupYT" placeholder="बाद में अधिकृत कनेक्शन" /></div>
+     <div class="field"><label>Instagram / Facebook</label><input id="setupMeta" placeholder="बाद में अधिकृत कनेक्शन" /></div>
+     <div class="field"><label>कनेक्शन स्थिति</label><input value="अभी कनेक्ट नहीं — प्लेटफॉर्म अनुमति बाकी" disabled /></div>
+    </article>
+    <article class="card">
+     <div class="row"><b>🛍️ Creator Marketplace</b><span class="tag">सेटिंग ड्राफ्ट</span></div>
+     <p class="hint">विक्रेता कमीशन, KYC, payout और डिजिटल प्रोडक्ट नियम।</p>
+     <div class="field"><label>आपका कमीशन (%)</label><input id="setupCommission" type="number" min="0" max="100" value="15" /></div>
+     <div class="field"><label>विक्रेता KYC</label><select id="setupKYC"><option>बिक्री से पहले KYC जरूरी</option><option>बिक्री सीमा के बाद KYC</option></select></div>
+    </article>
+    <article class="card">
+     <div class="row"><b>↩️ Refund Rules</b><span class="tag">सेटिंग ड्राफ्ट</span></div>
+     <p class="hint">पेमेंट फेल, डबल पेमेंट और सेवा न मिलने की स्थिति में जाँच और रिफंड।</p>
+     <div class="field"><label>रिफंड नीति</label><select id="setupRefund"><option value="both">सेवा न मिलने + पात्र ग्राहक शिकायत</option><option value="failed">केवल पेमेंट/सेवा विफलता</option><option value="manual">हर अनुरोध पर एडमिन समीक्षा</option></select></div>
+     <div class="field"><label>ऑटो रिफंड सीमा (₹)</label><input id="setupRefundLimit" type="number" min="0" value="500" /></div>
+     <p class="hint">असली रिफंड केवल गेटवे की पुष्टि, सर्वर नियम और लागू उपभोक्ता कानूनों के अनुसार होगा।</p>
+    </article>
+    <article class="card">
+     <div class="row"><b>👤 Owner Profile</b><span class="tag">लोकल ड्राफ्ट</span></div>
+     <p class="hint">ऐप के मालिक और सहायता संपर्क की सार्वजनिक जानकारी।</p>
+     <div class="field"><label>ऐप / बिजनेस नाम</label><input id="setupBusinessName" value="ONECLICK AI STUDIO" /></div>
+     <div class="field"><label>सपोर्ट ईमेल</label><input id="setupSupport" type="email" placeholder="आपका सपोर्ट ईमेल" /></div>
+     <div class="field"><label>सपोर्ट मोबाइल</label><input id="setupPhone" type="tel" placeholder="आपका बिजनेस मोबाइल" /></div>
+    </article>
+   </div>
+   <div class="card" style="margin-top:14px">
+    <div class="row"><div><b>सेटिंग ड्राफ्ट सेव करें</b><p class="hint">यह डिवाइस के ब्राउज़र में केवल सामान्य सेटिंग सेव करेगा। पासवर्ड और API secrets सेव नहीं होंगे।</p></div><button class="btn" onclick="saveSetup()">सेटिंग सेव करें</button></div>
+    <div class="row" style="justify-content:flex-start;flex-wrap:wrap;margin-top:14px"><button class="btn secondary" onclick="exportBackup()">सेटिंग बैकअप डाउनलोड</button><button class="btn secondary" onclick="document.getElementById('importBackupFile').click()">बैकअप वापस लाएँ</button><input id="importBackupFile" type="file" accept="application/json" hidden onchange="importBackup(event)"></div>
+    <div id="setupSaved" class="hint" style="margin-top:10px">अभी कोई सेटिंग सेव नहीं की गई है।</div>
+   </div>
+  </section>
+
+</main>
+ <nav class="bottomnav">
+  <button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="video"><span>▶</span>Video</button><button data-page="market"><span>◇</span>Market</button><button data-page="wallet"><span>◈</span>Wallet</button><button data-page="projects"><span>▤</span>Projects</button>
+ </nav>
+</div>
+</div>
+<div class="modalback" id="listingModal"><div class="modal"><div class="row"><div><h3>List a digital product</h3><p class="hint">Add a product to your local demo marketplace.</p></div><button class="close" onclick="closeListing()">×</button></div><div class="field"><label>Product name</label><input id="prodName" placeholder="e.g. 50 Instagram Reel templates"></div><div class="field"><label>Short description</label><textarea id="prodDesc" placeholder="What will the buyer receive?"></textarea></div><div class="formgrid"><div class="field"><label>Price (₹)</label><input id="prodPrice" type="number" min="1" placeholder="99"></div><div class="field"><label>Category</label><select id="prodCategory"><option>Templates</option><option>Video assets</option><option>E-book / PDF</option><option>Audio</option><option>Other</option></select></div></div><button class="btn" onclick="saveListing()">Publish demo listing</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+let credits=Number(localStorage.getItem('ocCredits')||20);
+const pages=['home','video','image','audio','business','market','wallet','projects','setup'];
+const names={home:'Dashboard',video:'AI Video Studio',image:'AI Image Studio',audio:'AI Audio Studio',business:'AI Business',market:'Creator Marketplace',wallet:'Credits & Payments',projects:'My Projects',setup:'My Setup'};
+function go(page){pages.forEach(p=>$('page-'+p).classList.toggle('active',p===page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('crumb').textContent='Workspace / '+names[page];window.scrollTo({top:0,behavior:'smooth'});if(page==='market')renderMarket();if(page==='projects')renderProjects();}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+
+function saveSetup(){
+ const ids=['setupGateway','setupBank','setupAI','setupVideo','setupYT','setupMeta','setupCommission','setupKYC','setupRefund','setupRefundLimit','setupBusinessName','setupSupport','setupPhone'];
+ const data={};ids.forEach(id=>{const el=$(id);if(el)data[id]=el.value;});
+ localStorage.setItem('ocSetupDraft',JSON.stringify(data));
+ $('setupSaved').textContent='सेटिंग ड्राफ्ट इस डिवाइस में सेव हो गया। असली अकाउंट/API कनेक्शन अभी सक्रिय नहीं हैं।';
+ showToast('आपकी सामान्य सेटिंग सेव हो गई।');
+}
+function loadSetup(){
+ let data={};try{data=JSON.parse(localStorage.getItem('ocSetupDraft')||'{}')}catch(e){data={}}
+ Object.keys(data).forEach(id=>{const el=$(id);if(el)el.value=data[id];});
+ if(Object.keys(data).length)$('setupSaved').textContent='आपकी पिछली सामान्य सेटिंग इस डिवाइस से लोड हुई।';
+}
+
+function exportBackup(){
+ const keys=['ocSetupDraft','ocProjects','ocListings','ocCredits'];
+ const backup={app:'ONECLICK AI STUDIO',version:'0.4',createdAt:new Date().toISOString(),data:{}};
+ keys.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)backup.data[k]=v;});
+ const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ONECLICK_AI_STUDIO_backup.json';a.click();URL.revokeObjectURL(url);
+ showToast('आपका बैकअप डाउनलोड हो गया।');
+}
+function importBackup(event){
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ const reader=new FileReader();reader.onload=()=>{try{const b=JSON.parse(reader.result);if(b.app!=='ONECLICK AI STUDIO'||!b.data)throw new Error('invalid');Object.entries(b.data).forEach(([k,v])=>{if(['ocSetupDraft','ocProjects','ocListings','ocCredits'].includes(k))localStorage.setItem(k,v)});loadSetup();updateStats();renderProjects();renderMarket();showToast('बैकअप सफलतापूर्वक वापस आ गया।');}catch(e){showToast('यह सही ONECLICK बैकअप फाइल नहीं है।')}event.target.value='';};reader.readAsText(file);
+}
+function showToast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
+function getProjects(){return JSON.parse(localStorage.getItem('ocProjects')||'[]')}
+function createProject(type){
+ const costs={video:5,image:2,audio:2,business:2};const cost=costs[type];
+ if(credits<cost){showToast('Demo credits कम हैं। Upgrade स्क्रीन देखें।');go('wallet');return}
+ const prompts={video:$('videoPrompt').value,image:$('imagePrompt').value,audio:$('audioPrompt').value,business:$('businessPrompt').value};
+ const prompt=(prompts[type]||'').trim();if(!prompt){showToast('पहले अपना आइडिया लिखें।');return}
+ credits-=cost;localStorage.setItem('ocCredits',credits);localStorage.setItem('ocCredits',credits);
+ const detail=type==='video'?`Platform: ${$('videoPlatform').value} · ${$('videoFormat').value} · ${$('videoDuration').value} · ${$('videoLanguage').value} · ${$('videoStyle').value}`:type==='image'?`${$('imageType').value} · ${$('imageStyle').value}`:type==='audio'?`${$('audioType').value} · ${$('audioMood').value}`:`${$('businessType').value} · ${$('businessMarket').value}`;
+ const item={id:Date.now(),type,prompt,detail,date:new Date().toLocaleString(),status:'Brief ready'};
+ const arr=getProjects();arr.unshift(item);localStorage.setItem('ocProjects',JSON.stringify(arr));updateStats();showToast('आपका production brief सेव हो गया।');renderProjects();
+}
+function updateStats(){$('creditStat').textContent=credits;$('walletCredits').textContent=credits;$('projectStat').textContent=getProjects().length;$('listingStat').textContent=getListings().length}
+function renderProjects(){const a=getProjects();$('projectList').innerHTML=a.length?'<table class="table"><thead><tr><th>Studio</th><th>Prompt</th><th>Created</th><th>Status</th></tr></thead><tbody>'+a.map(x=>`<tr><td>${esc(x.type)}</td><td>${esc(x.prompt.slice(0,85))}</td><td>${esc(x.date)}</td><td><span class="tag">Brief saved</span></td></tr>`).join('')+'</tbody></table>':'<div class="empty">No projects yet. Open an AI studio to create your first brief.</div>'}
+function getListings(){return JSON.parse(localStorage.getItem('ocListings')||'[]')}
+const samples=[{name:'Creator Starter Kit',desc:'A sample bundle concept for social media creators.',price:149,cat:'Templates',icon:'📦'},{name:'YouTube Thumbnail Pack',desc:'Editable thumbnail layout pack concept.',price:99,cat:'Templates',icon:'🖼️'},{name:'Short Video Script Pack',desc:'Hooks and short-form script ideas.',price:79,cat:'E-book / PDF',icon:'📝'}];
+function renderMarket(){const all=[...getListings().map(x=>({...x,icon:'✨',mine:true})),...samples];$('marketGrid').innerHTML=all.map(x=>`<article class="product"><div class="productart">${x.icon}</div><div class="productbody"><span class="tag">${esc(x.cat||'Digital')}</span><h3 style="margin:9px 0 4px"><b>${esc(x.name)}</b></h3><p>${esc(x.desc)}</p><div class="row"><span class="price">₹${Number(x.price).toLocaleString('en-IN')}</span><button class="btn secondary" onclick="buyDemo()">View</button></div>${x.mine?'<small class="muted">Your demo listing</small>':''}</div></article>`).join('')}
+function openListing(){$('listingModal').classList.add('show')}function closeListing(){$('listingModal').classList.remove('show')}
+function saveListing(){const name=$('prodName').value.trim(),desc=$('prodDesc').value.trim(),price=Number($('prodPrice').value);if(!name||!desc||price<=0){showToast('नाम, विवरण और सही कीमत भरें।');return}const a=getListings();a.unshift({name,desc,price,cat:$('prodCategory').value});localStorage.setItem('ocListings',JSON.stringify(a));['prodName','prodDesc','prodPrice'].forEach(id=>$(id).value='');closeListing();renderMarket();updateStats();showToast('Demo listing प्रकाशित हो गई।')}
+function buyDemo(){showToast('Demo checkout: असली खरीदारी अभी सक्रिय नहीं है।')}
+function paymentInfo(){showToast('पेमेंट गेटवे जोड़ने के बाद checkout सक्रिय होगा।')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+updateStats();renderProjects();renderMarket();loadSetup();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+function openOwnerLogin(){
+ const m=document.getElementById('ownerLoginModal'); if(m)m.style.display='flex';
+ const has=!!localStorage.getItem('ocOwnerDemoPin');
+ document.getElementById('ownerFirstSetup').style.display=has?'none':'block';
+ document.getElementById('ownerLoginForm').style.display=has?'block':'none';
+ document.getElementById('ownerLoginMsg').textContent='';
+}
+function closeOwnerLogin(){const m=document.getElementById('ownerLoginModal');if(m)m.style.display='none';}
+function createOwnerDemoPin(){
+ const a=document.getElementById('ownerPinCreate').value;
+ const b=document.getElementById('ownerPinConfirm').value;
+ const msg=document.getElementById('ownerLoginMsg');
+ if(!/^[0-9]{4,8}$/.test(a)){msg.textContent='कृपया 4 से 8 अंकों का PIN डालें।';return;}
+ if(a!==b){msg.textContent='दोनों PIN एक जैसे नहीं हैं।';return;}
+ localStorage.setItem('ocOwnerDemoPin',a);
+ msg.textContent='डेमो PIN बन गया। अब लॉगिन करें।';
+ document.getElementById('ownerFirstSetup').style.display='none';
+ document.getElementById('ownerLoginForm').style.display='block';
+ document.getElementById('ownerPinCreate').value='';
+ document.getElementById('ownerPinConfirm').value='';
+}
+function ownerDemoLogin(){
+ const pin=document.getElementById('ownerPinEnter').value;
+ const msg=document.getElementById('ownerLoginMsg');
+ if(pin===localStorage.getItem('ocOwnerDemoPin')){
+  sessionStorage.setItem('ocOwnerDemoSession','1');
+  msg.textContent='डेमो लॉगिन सफल। अब My Setup खोल सकते हैं।';
+  setTimeout(closeOwnerLogin,900);
+  showToast('Owner demo login successful');
+ }else{msg.textContent='PIN गलत है। दोबारा कोशिश करें।';}
+}
+
+</script>
+
+<div id="ownerLoginModal" class="modal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.78);padding:18px;align-items:center;justify-content:center">
+ <div class="card" style="width:min(440px,100%);max-height:90vh;overflow:auto">
+  <div class="row"><div><div class="eyebrow">OWNER ACCESS</div><h2 style="margin:6px 0">Owner Admin Login</h2></div><button class="btn secondary" onclick="closeOwnerLogin()">✕</button></div>
+  <p class="hint">यह केवल प्रोटोटाइप लॉगिन है। असली सुरक्षा के लिए सर्वर-आधारित authentication अभी जोड़ना बाकी है।</p>
+  <div id="ownerFirstSetup">
+   <div class="field"><label>नया Owner PIN (डेमो)</label><input id="ownerPinCreate" type="password" inputmode="numeric" maxlength="8" placeholder="4 से 8 अंकों का PIN"/></div>
+   <div class="field"><label>PIN दोबारा लिखें</label><input id="ownerPinConfirm" type="password" inputmode="numeric" maxlength="8" placeholder="PIN दोबारा लिखें"/></div>
+   <button class="btn" style="width:100%" onclick="createOwnerDemoPin()">डेमो PIN बनाएँ</button>
+  </div>
+  <div id="ownerLoginForm" style="display:none">
+   <div class="field"><label>Owner PIN</label><input id="ownerPinEnter" type="password" inputmode="numeric" maxlength="8" placeholder="अपना डेमो PIN डालें"/></div>
+   <button class="btn" style="width:100%" onclick="ownerDemoLogin()">लॉगिन करें</button>
+  </div>
+  <div id="ownerLoginMsg" class="hint" style="margin-top:12px"></div>
+  <p class="hint" style="margin-top:14px">इस डेमो में PIN केवल इसी ब्राउज़र के local storage में रहता है। इसे वास्तविक बैंक/पेमेंट सुरक्षा न समझें। सार्वजनिक वेबसाइट पर संवेदनशील सेटिंग्स न डालें।</p>
+ </div>
+</div>
+
+</body></html>
